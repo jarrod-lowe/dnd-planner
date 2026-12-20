@@ -7,6 +7,7 @@ description: >-
   is taken). Capacity math along the way: recorded occupancy 3 plus the
   seated player reads used 4 of 4, and leaving the seat drops it to 3.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

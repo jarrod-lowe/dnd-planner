@@ -12,6 +12,7 @@ description: >-
   amount as ever. Against 200 HP: 9 bounces, 10 lands (current 190), an
   ignore-mode 9 records in full.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   - addOffer:

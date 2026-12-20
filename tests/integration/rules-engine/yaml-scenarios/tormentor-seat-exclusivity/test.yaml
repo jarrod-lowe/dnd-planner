@@ -7,6 +7,7 @@ description: >-
   its diagnostic, and a planned-anyway row still executes as the ONE keyed
   replacement (newest-wins: the seat fact stays single, nothing stacks).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

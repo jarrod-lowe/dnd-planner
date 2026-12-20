@@ -7,6 +7,7 @@ description: >-
   removal stays as the override path — the same facts clear without the
   offer.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

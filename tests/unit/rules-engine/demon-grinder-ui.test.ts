@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { evaluate, type EffectInstance, type RuleModule } from '$lib/rules-engine';
+import {
+  evaluate as evaluateEngine,
+  type EffectInstance,
+  type RuleModule
+} from '$lib/rules-engine';
+import infernalVehicleShared from '$lib/rules-engine/rules/vehicle-infernal-shared';
 import { getModule, isRegistered } from '$lib/rules-engine/registry';
 import { lazyRuleGroupIds } from '$lib/rules-engine/lazy';
 import { deriveTopBarEntries, deriveResourceEntries } from '$lib/play/derivePanels';
@@ -32,6 +37,19 @@ const ID = 'demon-grinder';
 const T = 'rule.demon-grinder';
 const SUBJECT = 'demon-grinder';
 const F = 'companion.demonGrinder';
+
+/**
+ * Every evaluation carries the SHARED `infernal-vehicle` module, as in the app
+ * (the vehicle rule group `requires` it): it derives `companion.vehicle.seated`
+ * from the vehicles' summed seat counts, which the take-seat exclusivity leg
+ * reads.
+ */
+function evaluate(
+  input: Parameters<typeof evaluateEngine>[0],
+  opts?: Parameters<typeof evaluateEngine>[1]
+): ReturnType<typeof evaluateEngine> {
+  return evaluateEngine({ ...input, modules: [...input.modules, infernalVehicleShared] }, opts);
+}
 
 /** The module under test, via the registry (fails loud + clear before GREEN). */
 function module(): RuleModule {

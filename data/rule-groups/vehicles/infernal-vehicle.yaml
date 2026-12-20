@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../schema.json
+ruleGroups:
+  - id: infernal-vehicle
+    # The SHARED group every infernal vehicle requires (rules/
+    # vehicle-infernal-shared.ts): what all of them have in common at the
+    # player level — today the one-seat-per-player rule across every vehicle.
+    # Each vehicle (tormentor, demon-grinder) is its own group and lists this
+    # one in `requires`, so adding a vehicle adds it, and the load-time
+    # requires self-heal delivers it to characters that already had a vehicle.
+    # No detail of its own: each vehicle's group carries its own flip texts.
+    translations:
+      en:
+        name: Infernal War Machines
+        description: The rules every infernal war machine shares, such as
+          holding only one station at a time across all your vehicles. Added
+          with any infernal vehicle.
+        keywords:
+          - vehicle
+          - infernal
+          - war machine
+          - station
+      en-x-tlh:
+        name: veQ SuvwI' Duj
+        description: Hoch veQ SuvwI' Duj chut. wa' yaH neH yIghaj. Duj yIchel
+          'ej chel.
+        keywords:
+          - vehicle
+          - infernal
+          - war machine
+          - station

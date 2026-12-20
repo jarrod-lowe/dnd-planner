@@ -11,6 +11,7 @@ description: >-
   No legality gates: over-capacity occupancy is illegal-but-possible
   (diagnostics are deferred with acquiring's).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   # Acquire: the capacity lands with the rest of the stat block; nothing

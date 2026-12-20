@@ -8,6 +8,7 @@ description: >-
   the boost record lands and the derived speed projects the over-commit
   (+30 the rules would not have allowed), exactly like any other override.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

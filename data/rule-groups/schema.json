@@ -133,36 +133,47 @@
           }
         },
         "detail": {
-          "type": "object",
-          "description": "Detail text for rules mode (extracted by publish step, stripped before DynamoDB)",
-          "required": [
-            "key",
-            "source",
-            "translations"
+          "$ref": "#/definitions/detailBlock",
+          "description": "The rule group's own detail text for rules mode (extracted by publish step, stripped before DynamoDB)"
+        },
+        "details": {
+          "type": "array",
+          "description": "Further detail texts the group's offers link (e.g. each vehicle station's flip text) — published like `detail`, so a feature's text never needs a rule group of its own",
+          "items": {
+            "$ref": "#/definitions/detailBlock"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "detailBlock": {
+      "type": "object",
+      "description": "One detail text for rules mode (extracted by publish step, stripped before DynamoDB)",
+      "required": [
+        "key",
+        "source",
+        "translations"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Detail key e.g. 'spell/sleep'"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "srd52",
+            "srd51",
+            "custom"
           ],
-          "properties": {
-            "key": {
-              "type": "string",
-              "description": "Detail key e.g. 'spell/sleep'"
-            },
-            "source": {
-              "type": "string",
-              "enum": [
-                "srd52",
-                "srd51",
-                "custom"
-              ],
-              "description": "Provenance label"
-            },
-            "translations": {
-              "type": "object",
-              "description": "Map of locale code to translated detail content",
-              "additionalProperties": {
-                "$ref": "#/definitions/detailLocale"
-              }
-            }
-          },
-          "additionalProperties": false
+          "description": "Provenance label"
+        },
+        "translations": {
+          "type": "object",
+          "description": "Map of locale code to translated detail content",
+          "additionalProperties": {
+            "$ref": "#/definitions/detailLocale"
+          }
         }
       },
       "additionalProperties": false

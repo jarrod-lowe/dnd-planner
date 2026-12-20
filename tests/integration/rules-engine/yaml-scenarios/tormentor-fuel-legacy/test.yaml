@@ -8,6 +8,7 @@ description: >-
   the derived speed.effective reads the fuel (0 unfuelled), and the fuel
   record works on top of the legacy acquire.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - evaluate:

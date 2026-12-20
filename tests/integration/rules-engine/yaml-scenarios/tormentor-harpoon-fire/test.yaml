@@ -9,6 +9,7 @@ description: >-
   The ECONOMY is the generic action spend (a vehicle action is not a PC
   weapon attack — no Extra Attack); that lives in the fire-action scenario.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Acquired but unseated: no fire offer — the attack is the station's.

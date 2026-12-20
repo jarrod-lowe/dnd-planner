@@ -9,6 +9,7 @@ description: >-
   each turn; beside it the row doubles the vehicle's movement for the turn
   (the pool is the fuel's — 100 ft. from a soul coin doubles to 200).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
   - dnd-5e-2024/action-economy
 steps:

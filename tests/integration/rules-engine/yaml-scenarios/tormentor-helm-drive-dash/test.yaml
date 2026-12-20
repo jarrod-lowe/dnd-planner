@@ -14,6 +14,7 @@ description: >-
   diagnostic (illegal-but-committable), and a planned-anyway row still
   spends.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

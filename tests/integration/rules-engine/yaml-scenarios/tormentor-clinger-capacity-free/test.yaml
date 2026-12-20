@@ -8,6 +8,7 @@ description: >-
   committable with the full diagnostic, the planned-anyway row clamping used
   at the max.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

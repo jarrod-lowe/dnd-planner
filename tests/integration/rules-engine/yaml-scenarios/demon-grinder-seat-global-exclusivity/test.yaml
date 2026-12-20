@@ -1,18 +1,27 @@
 name: 'Demon Grinder - One Seat Per Player Across All Vehicles'
 description: >-
-  One seat per player, GLOBALLY: the exclusivity leg enumerates every loaded
-  vehicle's stations (the factory's spec registry — a player seated at ANY
-  station of ANY vehicle cannot take a seat on another, while owning one of
-  EACH vehicle stays legal). Both directions are pinned here with BOTH
-  vehicle groups loaded: seated on the Tormentor, the Demon Grinder's takes
+  One seat per player, GLOBALLY: every loaded vehicle contributes its held
+  seats to one player-level count, the shared infernal-vehicle group derives
+  `companion.vehicle.seated` from it, and every vehicle's take leg reads that
+  — a player seated at ANY station of ANY vehicle cannot take a seat on
+  another, while owning one of EACH vehicle stays legal. Both directions are
+  pinned here with BOTH vehicle groups (and the shared group they require)
+  loaded: seated on the Tormentor, the Demon Grinder's takes
   are ILLEGAL-but-COMMITTABLE (the offer stays visible with the Grinder's
   own already-seated diagnostic, and a planned-anyway row still executes as
   the ONE keyed replacement); seated on the Demon Grinder, the Tormentor's
   takes are illegal the same way. Leaving the foreign seat reopens both.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
   - vehicles/tormentor
 steps:
+  # Nothing owned, nobody seated: the shared count reads zero.
+  - evaluate:
+      assert:
+        facts:
+          companion.vehicle.seats.held: 0
+          companion.vehicle.seated: 0
   # Own BOTH vehicles (legal — ownership is per-vehicle) and take the
   # TORMENTOR's helm.
   - addOffer:
@@ -31,6 +40,8 @@ steps:
         facts:
           companion.tormentor.seats.helm: 1
           companion.demonGrinder.creatureCapacity.used: 0
+          companion.vehicle.seats.held: 1
+          companion.vehicle.seated: 1
   # Direction 1 — seated on the TORMENTOR: BOTH of the Grinder's takes are
   # illegal with the Grinder's own diagnostic; the Grinder's capacity is
   # untouched (0 of 8 — the seat is elsewhere).
@@ -54,6 +65,10 @@ steps:
           companion.demonGrinder.seats.helm: 1
           companion.demonGrinder.creatureCapacity.used: 1
           companion.tormentor.seats.helm: 1
+          # The override stands two seats: the count reports both, the
+          # flag still reads one.
+          companion.vehicle.seats.held: 2
+          companion.vehicle.seated: 1
         planErrors:
           - id: take-demon-grinder-helm-seat
             index: 0

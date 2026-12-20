@@ -108,6 +108,27 @@ class TestBuildRuleGroupItem:
 
         assert "detail" not in item
 
+    def test_strips_details_list(self):
+        """Should not include the `details` list's prose in DynamoDB item."""
+        rule_group = {
+            "id": "tormentor",
+            "translations": {
+                "en": {"name": "Tormentor", "description": "desc", "keywords": ["tormentor"]},
+                "en-x-tlh": {"name": "Duj", "description": "desc", "keywords": ["duj"]},
+            },
+            "details": [
+                {
+                    "key": "vehicle/tormentor-helm",
+                    "source": "custom",
+                    "translations": {"en": {"body": "Prose that should not reach DynamoDB."}},
+                }
+            ],
+        }
+
+        item = build_rule_group_item(rule_group, NOW)
+
+        assert "details" not in item
+
 
 class TestLoadSharedDefinitions:
     """Tests for the load_shared_definitions function."""

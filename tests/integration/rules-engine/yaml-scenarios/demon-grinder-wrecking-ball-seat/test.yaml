@@ -13,6 +13,7 @@ description: >-
   fact the moment the row is merely planned and takes the swing offer with
   it; the abandon lifecycle evicts the seat like every vehicle record.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
   - vehicles/tormentor
 steps:

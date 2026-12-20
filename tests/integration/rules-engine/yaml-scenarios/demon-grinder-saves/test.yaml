@@ -10,6 +10,7 @@ description: >-
   like damage recording — the wrecked leg belongs to activity offers and
   repairs).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   # Unacquired: no vehicle, no save rows.

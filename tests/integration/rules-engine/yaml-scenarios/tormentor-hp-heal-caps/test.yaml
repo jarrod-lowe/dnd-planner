@@ -6,6 +6,7 @@ description: >-
   rather than being absorbed by an over-repair. Still one keyed running total
   (heals accumulate like damage), untilLongRest.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { evaluate, type FactReader, type PlannedRef, type RuleModule } from '$lib/rules-engine';
+import {
+  evaluate as evaluateEngine,
+  type FactReader,
+  type PlannedRef,
+  type RuleModule
+} from '$lib/rules-engine';
+import infernalVehicleShared from '$lib/rules-engine/rules/vehicle-infernal-shared';
 import { getModule, isRegistered } from '$lib/rules-engine/registry';
 import { lazyRuleGroupIds } from '$lib/rules-engine/lazy';
 import { enumerateLoadouts } from '$lib/rules-engine/loadout';
@@ -31,6 +37,19 @@ const ID = 'tormentor';
 const T = 'rule.tormentor';
 const SUBJECT = 'tormentor';
 const F = 'companion.tormentor';
+
+/**
+ * Every evaluation carries the SHARED `infernal-vehicle` module, as in the app
+ * (the vehicle rule group `requires` it): it derives `companion.vehicle.seated`
+ * from the vehicles' summed seat counts, which the take-seat exclusivity leg
+ * reads.
+ */
+function evaluate(
+  input: Parameters<typeof evaluateEngine>[0],
+  opts?: Parameters<typeof evaluateEngine>[1]
+): ReturnType<typeof evaluateEngine> {
+  return evaluateEngine({ ...input, modules: [...input.modules, infernalVehicleShared] }, opts);
+}
 
 /** The module under test, via the registry (fails loud + clear before GREEN). */
 function module(): RuleModule {
@@ -584,19 +603,33 @@ describe('occupancy slider capture default', () => {
   });
 });
 
-/** A reader for the acquired vehicle at the given seat facts / capacity read. */
+/**
+ * A reader for the acquired vehicle at the given seat facts / capacity read.
+ * It also answers the SHARED player-level seat facts the way the engine would
+ * with the `infernal-vehicle` shared module loaded: this vehicle's seat-count
+ * contribution summed into `companion.vehicle.seats.held`, and the derived
+ * `companion.vehicle.seated` the take-seat exclusivity leg reads.
+ */
 function seatLegReader(seats: Record<string, number>, used = 0, max = 4): FactReader {
   const prefix = `${F}.seats.`;
+  const held = Object.values(seats).filter((v) => v > 0).length;
+  const shared: Record<string, number> = {
+    'companion.vehicle.seats.held': held,
+    'companion.vehicle.seated': held > 0 ? 1 : 0
+  };
   return {
     num: (n) => {
       if (n === `${F}.active`) return 1;
       if (n === `${F}.creatureCapacity.used`) return used;
       if (n === `${F}.creatureCapacity.max`) return max;
+      if (n in shared) return shared[n]!;
       if (n.startsWith(prefix)) return seats[n.slice(prefix.length)] ?? 0;
       return 0;
     },
-    has: (n) =>
-      n.startsWith(prefix) ? (seats[n.slice(prefix.length)] ?? 0) > 0 : n === `${F}.active`
+    has: (n) => {
+      if (n in shared) return shared[n]! > 0;
+      return n.startsWith(prefix) ? (seats[n.slice(prefix.length)] ?? 0) > 0 : n === `${F}.active`;
+    }
   };
 }
 

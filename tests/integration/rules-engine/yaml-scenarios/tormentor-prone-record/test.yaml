@@ -17,6 +17,7 @@ description: >-
   its notice — so it stands ONLY while the vehicle is prone and withdraws
   the moment it is flipped upright.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - evaluate:

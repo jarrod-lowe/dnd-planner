@@ -8,6 +8,7 @@ description: >-
   (max(manual, seat), never a sum), and leaving the seat drops the
   contribution with the seat fact — no cover wiring of its own anywhere.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - dnd-5e-2024/cover
   - dnd-5e-2024/ac
   - vehicles/demon-grinder

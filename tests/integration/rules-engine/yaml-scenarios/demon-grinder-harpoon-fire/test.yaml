@@ -12,6 +12,7 @@ description: >-
   seat stays taken, and no ammunition is counted (the 10 harpoons are the
   detail's bookkeeping).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
   - dnd-5e-2024/action-economy
 steps:

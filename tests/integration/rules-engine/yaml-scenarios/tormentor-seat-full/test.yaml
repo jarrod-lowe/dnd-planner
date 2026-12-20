@@ -6,6 +6,7 @@ description: >-
   still executes (the seat fact lands; the derive clamps used at the max),
   carrying its full diagnostic on the row.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

@@ -6,6 +6,7 @@ description: >-
   property.magical mark never reaches the vehicle's panel. The mark stands
   while the vehicle is acquired and leaves with the abandon.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - evaluate:

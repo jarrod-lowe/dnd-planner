@@ -9,6 +9,7 @@ description: >-
   seat. The station's offers (Drive, Dash, Juke) exist only while the seat is
   held: leaving evicts by key and the offers go with the seat.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Unacquired: the seat offers and the station's actions do not exist at all

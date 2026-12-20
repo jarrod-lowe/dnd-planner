@@ -8,6 +8,7 @@ description: >-
   no load-seam migration (dismiss + re-add is the accepted path for the one
   test character that carries one).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - evaluate:

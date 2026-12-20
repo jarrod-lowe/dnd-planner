@@ -9,6 +9,7 @@ description: >-
   seat hides the offer while the vehicle's state (the fuel record) stands —
   re-taking brings it back.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
   - dnd-5e-2024/action-economy
 steps:

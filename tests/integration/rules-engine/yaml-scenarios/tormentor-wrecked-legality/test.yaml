@@ -12,6 +12,7 @@ description: >-
   DAMAGE (the blow happened) and taking/leaving SEATS (sitting on a wreck is
   somebody's choice) — the boundary is the point.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

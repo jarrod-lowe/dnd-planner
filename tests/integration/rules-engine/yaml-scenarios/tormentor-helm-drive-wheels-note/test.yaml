@@ -13,6 +13,7 @@ description: >-
   Helm removes the Drive panel — with no panel carrying the chip's label,
   it renders nowhere.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

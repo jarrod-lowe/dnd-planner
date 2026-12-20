@@ -16,8 +16,8 @@ import { lazyRuleGroupIds } from '$lib/rules-engine/lazy';
  *
  * Catalog-only groups contribute nothing to evaluation: the spell-list groups
  * (`paladin-spells-l2`, `cleric-spells-l1`, …) are dependency aggregators whose
- * `requires` pull in the real spell modules at assign time, and the `*-detail`
- * entries are the rules-mode detail catalog.
+ * `requires` pull in the real spell modules at assign time. (Flip texts are
+ * never groups of their own: they ride their group's `details` list.)
  *
  * Reads the generated rule-group data (`build/test-rule-groups.json`); runs via
  * `make test-unit`, which regenerates it from the YAML first.
@@ -45,25 +45,7 @@ const CATALOG_ONLY = new Set([
   'warlock-spells-l1',
   'warlock-spells-l2',
   'wizard-spells-l1',
-  'wizard-spells-l2',
-  // Rules-mode detail catalog entries.
-  'fell-glare-detail',
-  'fey-step-detail',
-  'healing-touch-detail',
-  'otherworldly-slam-detail',
-  'tormentor-prone-detail',
-  'tormentor-damage-detail',
-  'tormentor-harpoon-detail',
-  'tormentor-helm-detail',
-  'tormentor-fuel-detail',
-  'tormentor-clinger-detail',
-  'demon-grinder-prone-detail',
-  'demon-grinder-damage-detail',
-  'demon-grinder-helm-detail',
-  'demon-grinder-harpoon-detail',
-  'demon-grinder-wrecking-ball-detail',
-  'demon-grinder-chomper-detail',
-  'demon-grinder-fuel-detail'
+  'wizard-spells-l2'
 ]);
 
 /** The deployed id is the bare rule-group id (the JSON key is `category/id`). */

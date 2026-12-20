@@ -23,6 +23,7 @@ import { get } from 'svelte/store';
 import { rollLog } from './rollLogStore.svelte';
 import { getCache, ensureCached } from '$lib/rules/ruleGroupCache.svelte';
 import { resolveDependencies } from '$lib/rules/resolveDependencies';
+import { RETIRED_RULE_GROUP_IDS } from './retiredRuleGroups';
 import { toast } from 'svelte-sonner';
 import type { SettingDefinition } from '$lib/rules/settingsTypes';
 import { resolveSettings } from '$lib/rules/resolveSettings';
@@ -365,7 +366,19 @@ async function loadRuleGroups(characterId: string): Promise<void> {
       throw new Error(`Failed to fetch rule groups: ${idsResponse.status}`);
     }
 
-    const { ruleGroups: groupIds } = await idsResponse.json();
+    const { ruleGroups: assignedIds } = (await idsResponse.json()) as { ruleGroups: string[] };
+
+    // Prune retired groups (see retiredRuleGroups.ts): unassign each one
+    // best-effort and load without it either way — a failed delete just
+    // retries at the next load.
+    const groupIds = assignedIds.filter((id) => !RETIRED_RULE_GROUP_IDS.has(id));
+    for (const retiredId of assignedIds.filter((id) => RETIRED_RULE_GROUP_IDS.has(id))) {
+      try {
+        await apiDelete(`/api/characters/${characterId}/rule-groups/${retiredId}`);
+      } catch {
+        // best-effort: the next load retries
+      }
+    }
 
     // Step 2: Batch fetch rule groups (max 100 per request)
     for (let i = 0; i < groupIds.length; i += BATCH_SIZE) {

@@ -9,6 +9,7 @@ description: >-
   mount-chip removal stays as the override path — the same facts clear without
   the offer (the declared dependents are unit-pinned).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   - addOffer:

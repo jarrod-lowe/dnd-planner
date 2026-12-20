@@ -71,7 +71,9 @@ jobs:
 
   frontend:
     name: Frontend Build & Test
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where Playwright 1.60 cannot
+    # install chromium's system dependencies. Unpin once Playwright supports it.
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout

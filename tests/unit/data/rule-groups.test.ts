@@ -28,11 +28,19 @@ interface RuleGroup {
   requires?: string[];
   translations: Record<SupportedLocale, Translation>;
   rules?: Rule[];
-  detail?: {
-    key: string;
-    source: string;
-    translations: Record<string, { meta?: string; body: string }>;
-  };
+  detail?: DetailBlock;
+  details?: DetailBlock[];
+}
+
+interface DetailBlock {
+  key: string;
+  source: string;
+  translations: Record<string, { meta?: string; body: string }>;
+}
+
+/** Every detail block a rule group publishes: its own `detail` plus its `details` list. */
+function detailBlocksOf(rg: RuleGroup): DetailBlock[] {
+  return [...(rg.detail ? [rg.detail] : []), ...(rg.details ?? [])];
 }
 
 interface RuleGroupsFile {
@@ -267,6 +275,48 @@ describe('rule group dependencies', () => {
   it('anchors cover on ac so every character self-heals it', () => {
     expect(requiresById.get('ac')).toContain('cover');
   });
+
+  // Each vehicle needs the shared infernal-vehicle group: the requires
+  // self-heal delivers it to characters that already have a vehicle.
+  it('pulls the shared infernal-vehicle group in with each vehicle', () => {
+    expect(requiresById.get('tormentor')).toContain('infernal-vehicle');
+    expect(requiresById.get('demon-grinder')).toContain('infernal-vehicle');
+  });
+});
+
+// A rule group is the coherent thing a player adds to their character — a
+// whole vehicle, a whole spell — never one feature of it. Flip texts its offers
+// link ride the group's `details` list; they are never groups of their own.
+describe('rule groups are coherent things to add', () => {
+  const dataDir = path.resolve(process.cwd(), 'data/rule-groups');
+  const idsInFile = (rel: string): string[] => {
+    const data = loadYamlFile(path.join(dataDir, rel), loadSharedDefinitions(dataDir));
+    return data.ruleGroups.map((rg) => rg.id);
+  };
+
+  it('no rule group exists only to carry detail text', () => {
+    const detailOnly: string[] = [];
+    const sharedDefs = loadSharedDefinitions(dataDir);
+    for (const file of findYamlFiles(dataDir)) {
+      for (const rg of loadYamlFile(file, sharedDefs).ruleGroups ?? []) {
+        if (rg.id.endsWith('-detail')) detailOnly.push(rg.id);
+      }
+    }
+    expect(detailOnly, `detail-only rule groups: ${detailOnly.join(', ')}`).toEqual([]);
+  });
+
+  it('offers three vehicle groups: the shared machine and one per vehicle', () => {
+    const ids = [
+      ...idsInFile('vehicles/infernal-vehicle.yaml'),
+      ...idsInFile('vehicles/tormentor.yaml'),
+      ...idsInFile('vehicles/demon-grinder.yaml')
+    ];
+    expect(ids).toEqual(['infernal-vehicle', 'tormentor', 'demon-grinder']);
+  });
+
+  it('find steed is one group', () => {
+    expect(idsInFile('spells/spell-find-steed.yaml')).toEqual(['spell-find-steed']);
+  });
 });
 
 /** Phrases that would read as app meta in a tormentor detail body. */
@@ -293,7 +343,8 @@ function tormentorDetailBody(detailKey: string): string | undefined {
     path.resolve(process.cwd(), 'data/rule-groups/vehicles/tormentor.yaml'),
     sharedDefs
   );
-  return data.ruleGroups!.find((rg) => rg.detail?.key === detailKey)?.detail?.translations.en?.body;
+  return data.ruleGroups!.flatMap(detailBlocksOf).find((d) => d.key === detailKey)?.translations.en
+    ?.body;
 }
 
 describe('tormentor detail body', () => {
@@ -339,7 +390,7 @@ describe('tormentor prone detail body', () => {
   const body = tormentorDetailBody('vehicle/tormentor-prone');
 
   it('exists as a detail block in tormentor.yaml', () => {
-    expect(body, 'a catalog group in vehicles/tormentor.yaml carries the prone detail').toEqual(
+    expect(body, 'the vehicle group in vehicles/tormentor.yaml carries the prone detail').toEqual(
       expect.any(String)
     );
   });
@@ -368,7 +419,7 @@ describe('tormentor damage detail body', () => {
   const body = tormentorDetailBody('vehicle/tormentor-damage');
 
   it('exists as a detail block in tormentor.yaml', () => {
-    expect(body, 'a catalog group in vehicles/tormentor.yaml carries the damage detail').toEqual(
+    expect(body, 'the vehicle group in vehicles/tormentor.yaml carries the damage detail').toEqual(
       expect.any(String)
     );
   });
@@ -407,7 +458,7 @@ describe('tormentor helm detail body', () => {
   const body = tormentorDetailBody('vehicle/tormentor-helm');
 
   it('exists as a detail block in tormentor.yaml', () => {
-    expect(body, 'a catalog group in vehicles/tormentor.yaml carries the helm detail').toEqual(
+    expect(body, 'the vehicle group in vehicles/tormentor.yaml carries the helm detail').toEqual(
       expect.any(String)
     );
   });
@@ -440,7 +491,7 @@ describe('tormentor fuel detail body', () => {
   const body = tormentorDetailBody('vehicle/tormentor-fuel');
 
   it('exists as a detail block in tormentor.yaml', () => {
-    expect(body, 'a catalog group in vehicles/tormentor.yaml carries the fuel detail').toEqual(
+    expect(body, 'the vehicle group in vehicles/tormentor.yaml carries the fuel detail').toEqual(
       expect.any(String)
     );
   });
@@ -477,7 +528,8 @@ function demonGrinderDetailBody(detailKey: string): string | undefined {
   if (!fs.existsSync(file)) return undefined;
   const sharedDefs = loadSharedDefinitions(path.resolve(process.cwd(), 'data/rule-groups'));
   const data = loadYamlFile(file, sharedDefs);
-  return data.ruleGroups!.find((rg) => rg.detail?.key === detailKey)?.detail?.translations.en?.body;
+  return data.ruleGroups!.flatMap(detailBlocksOf).find((d) => d.key === detailKey)?.translations.en
+    ?.body;
 }
 
 describe('demon grinder detail body', () => {
@@ -536,7 +588,7 @@ describe('demon grinder wrecking ball detail body', () => {
   it('exists as a detail block in demon-grinder.yaml', () => {
     expect(
       body,
-      'a catalog group in vehicles/demon-grinder.yaml carries the wrecking ball detail'
+      'the vehicle group in vehicles/demon-grinder.yaml carries the wrecking ball detail'
     ).toEqual(expect.any(String));
   });
 
@@ -577,7 +629,7 @@ describe('demon grinder chomper detail body', () => {
   it('exists as a detail block in demon-grinder.yaml', () => {
     expect(
       body,
-      'a catalog group in vehicles/demon-grinder.yaml carries the chomper detail'
+      'the vehicle group in vehicles/demon-grinder.yaml carries the chomper detail'
     ).toEqual(expect.any(String));
   });
 
@@ -610,9 +662,10 @@ describe('demon grinder prone detail body', () => {
   const body = demonGrinderDetailBody('vehicle/demon-grinder-prone');
 
   it('exists as a detail block in demon-grinder.yaml', () => {
-    expect(body, 'a catalog group in vehicles/demon-grinder.yaml carries the prone detail').toEqual(
-      expect.any(String)
-    );
+    expect(
+      body,
+      'the vehicle group in vehicles/demon-grinder.yaml carries the prone detail'
+    ).toEqual(expect.any(String));
   });
 
   it('carries no app-meta phrasing', () => {
@@ -638,7 +691,7 @@ describe('demon grinder damage detail body', () => {
   it('exists as a detail block in demon-grinder.yaml', () => {
     expect(
       body,
-      'a catalog group in vehicles/demon-grinder.yaml carries the damage detail'
+      'the vehicle group in vehicles/demon-grinder.yaml carries the damage detail'
     ).toEqual(expect.any(String));
   });
 

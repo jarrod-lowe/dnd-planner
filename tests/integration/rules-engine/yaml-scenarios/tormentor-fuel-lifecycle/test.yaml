@@ -7,6 +7,7 @@ description: >-
   re-acquired vehicle starts FRESH (a new machine, unfuelled), not a
   persisted one.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

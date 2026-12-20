@@ -10,6 +10,7 @@ description: >-
   No legality gates: over-capacity occupancy is illegal-but-possible this
   pass (diagnostics deferred with acquiring's).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Acquire: the capacity lands with the rest of the stat block; nobody

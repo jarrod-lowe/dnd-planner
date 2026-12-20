@@ -49,11 +49,13 @@ vi.mock('svelte-sonner', () => ({
   }
 }));
 
-import { apiGet, apiPost } from '$lib/api/client';
+import { apiGet, apiPost, apiDelete } from '$lib/api/client';
 import type { Rule } from '$lib/rules-view';
+import { RETIRED_RULE_GROUP_IDS } from '$lib/play/retiredRuleGroups';
 
 const mockApiGet = vi.mocked(apiGet);
 const mockApiPost = vi.mocked(apiPost);
+const mockApiDelete = vi.mocked(apiDelete);
 
 describe('loadRuleGroups dependency self-healing', () => {
   beforeEach(() => {
@@ -416,5 +418,133 @@ describe('loadRuleGroups dependency self-healing', () => {
     expect(playStore.state.ruleGroupIds).not.toContain('feat-alert');
     // Should not have errored
     expect(playStore.state.ruleGroupError).toBeNull();
+  });
+});
+
+// Folding a feature-level group into its parent (the vehicles' and find
+// steed's old `*-detail` groups) deletes the group from the catalog, but a
+// character's assignment to it would linger — invisible in Manage Rules, so
+// never removable by hand. Load unassigns every retired id it finds.
+describe('loadRuleGroups prunes retired rule groups', () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.runAllTimers();
+    vi.useRealTimers();
+    vi.resetModules();
+  });
+
+  /** Load a character holding `assigned`, with the vehicle groups in the catalog. */
+  async function loadWith(assigned: string[]) {
+    const { playStore } = await import('$lib/play/playStore.svelte');
+    playStore.reset();
+    mockApiGet.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ ruleGroups: assigned })
+    } as Response);
+    mockApiGet.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ effects: null })
+    } as Response);
+    // Batch fetch: the catalog returns only groups that still exist.
+    mockApiPost.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        ruleGroups: [
+          { ruleGroupId: 'tormentor', requires: ['infernal-vehicle'] },
+          { ruleGroupId: 'infernal-vehicle', requires: [] }
+        ]
+      })
+    } as Response);
+    mockApiDelete.mockResolvedValue({ ok: true } as Response);
+    await playStore.loadRuleGroups('char-1');
+    return playStore;
+  }
+
+  it('retires every old vehicle and find steed detail group', () => {
+    for (const id of [
+      'tormentor-prone-detail',
+      'tormentor-damage-detail',
+      'tormentor-harpoon-detail',
+      'tormentor-helm-detail',
+      'tormentor-fuel-detail',
+      'tormentor-clinger-detail',
+      'demon-grinder-prone-detail',
+      'demon-grinder-damage-detail',
+      'demon-grinder-helm-detail',
+      'demon-grinder-harpoon-detail',
+      'demon-grinder-wrecking-ball-detail',
+      'demon-grinder-chomper-detail',
+      'demon-grinder-fuel-detail',
+      'otherworldly-slam-detail',
+      'healing-touch-detail',
+      'fey-step-detail',
+      'fell-glare-detail'
+    ]) {
+      expect(RETIRED_RULE_GROUP_IDS.has(id), id).toBe(true);
+    }
+  });
+
+  it('unassigns retired groups and keeps the rest', async () => {
+    const playStore = await loadWith([
+      'tormentor',
+      'infernal-vehicle',
+      'tormentor-helm-detail',
+      'tormentor-fuel-detail'
+    ]);
+
+    expect(mockApiDelete).toHaveBeenCalledWith(
+      '/api/characters/char-1/rule-groups/tormentor-helm-detail'
+    );
+    expect(mockApiDelete).toHaveBeenCalledWith(
+      '/api/characters/char-1/rule-groups/tormentor-fuel-detail'
+    );
+    expect(mockApiDelete).toHaveBeenCalledTimes(2);
+    expect(playStore.state.ruleGroupIds).toEqual(['tormentor', 'infernal-vehicle']);
+    expect(playStore.state.ruleGroupError).toBeNull();
+  });
+
+  it('never fetches catalog metadata for a retired id', async () => {
+    await loadWith(['tormentor', 'infernal-vehicle', 'tormentor-helm-detail']);
+    const batch = mockApiPost.mock.calls.find((call) =>
+      String(call[0]).startsWith('/api/rule-groups/batch')
+    );
+    expect((batch![1] as { ids: string[] }).ids).toEqual(['tormentor', 'infernal-vehicle']);
+  });
+
+  it('a failed unassign still loads the character without the retired id', async () => {
+    const { playStore } = await import('$lib/play/playStore.svelte');
+    playStore.reset();
+    mockApiGet.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ ruleGroups: ['tormentor', 'infernal-vehicle', 'fey-step-detail'] })
+    } as Response);
+    mockApiGet.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ effects: null })
+    } as Response);
+    mockApiPost.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        ruleGroups: [
+          { ruleGroupId: 'tormentor', requires: ['infernal-vehicle'] },
+          { ruleGroupId: 'infernal-vehicle', requires: [] }
+        ]
+      })
+    } as Response);
+    mockApiDelete.mockRejectedValueOnce(new Error('network'));
+
+    await playStore.loadRuleGroups('char-1');
+
+    expect(playStore.state.ruleGroupIds).toEqual(['tormentor', 'infernal-vehicle']);
+    expect(playStore.state.ruleGroupError).toBeNull();
+  });
+
+  it('touches nothing when no retired id is assigned', async () => {
+    await loadWith(['tormentor', 'infernal-vehicle']);
+    expect(mockApiDelete).not.toHaveBeenCalled();
   });
 });

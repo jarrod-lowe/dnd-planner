@@ -16,6 +16,7 @@ description: >-
   it stands ONLY while the vehicle is prone and withdraws the moment it is
   flipped upright.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   - evaluate:

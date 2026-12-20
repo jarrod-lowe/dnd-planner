@@ -11,6 +11,7 @@ description: >-
   +ADD panel available: the abandon offer appears under the vehicle's subject,
   in the free section, gated on the acquire.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Acquire: the advertised effect's state is visible in the projection at once.

@@ -8,6 +8,7 @@ description: >-
   end of turn. Every Dash row carries the unconditional rule-text note (no
   counter is tracked — the player counts; see tormentor-helm-dash-count).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

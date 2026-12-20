@@ -10,6 +10,7 @@ description: >-
   sees it, and it commits nothing — only the bonus spend and the doubling
   age away at end of turn).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

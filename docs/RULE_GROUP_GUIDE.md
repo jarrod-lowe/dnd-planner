@@ -50,7 +50,9 @@ strips). Pick the id once, keep it kebab-case, and never reuse an old one.
 4. Add every `rule.*` i18n key to **both** locale files (names, descriptions,
    diagnostics, effect display names). Modules carry keys, never display text.
 5. Add the YAML metadata file under `data/rule-groups/<category>/` —
-   translations, `requires`, optional `settings`/`condition`/`detail`.
+   translations, `requires`, optional `settings`/`condition`/`detail`/`details`.
+   One group per coherent thing a player adds (§3): a feature's flip text goes
+   in its group's `details`, never in a group of its own.
 6. Add or extend a YAML scenario (§6) for the player-visible behavior.
 7. Run the gates: `make validate-rules-schema && make check && make test-unit`
    (then `make test` before declaring done). To publish metadata to the test
@@ -404,6 +406,13 @@ ruleGroups:
           meta: Level 1 Abjuration
           body: |
             Markdown body text…
+    details: # optional further texts the group's offers link (same shape as detail)
+      - key: action/example-strike
+        source: srd52
+        translations:
+          en:
+            body: |
+              Markdown body text…
 ```
 
 - `settings` of type `select` produce an `EffectInstance` from the `effect`
@@ -412,7 +421,22 @@ ruleGroups:
   auto-assigns the chosen group.
 - `condition` gates assignment (top-level array is AND; `type: or` for OR).
 - `detail` is extracted by `make publish-details` and served statically;
-  offers reference it via `ui.detailKey`.
+  offers reference it via `ui.detailKey`. `details` publishes more texts the
+  same way — one per station, attack or record the group's offers link.
+  **Never create a rule group just to carry a detail.**
+- **A rule group is one coherent thing a player adds** to their character —
+  a whole vehicle, a whole spell, a whole feature — never one feature of it.
+  A player picks groups in Manage Rules; they should never have to add five
+  groups to get one vehicle. Things several groups share go in their own
+  group that each of them lists in `requires` (e.g. `infernal-vehicle` under
+  `tormentor` and `demon-grinder`). Each part of a group links its flip text
+  from the group's `details`.
+- **Retiring a group** (deleting it, or folding it into another): add its id to
+  `src/lib/play/retiredRuleGroups.ts` in the same change. Characters keep
+  their assignment records after a group leaves the catalog, and Manage Rules
+  can't show them; the list unassigns them at the next load. A new
+  `requires` edge needs nothing extra: the load-time self-heal assigns
+  missing dependencies to existing characters.
 - Sync to the test environment with `make sync-rule-groups` (content-hash
   driven; every category re-syncs when its files change).
 

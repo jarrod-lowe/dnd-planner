@@ -8,6 +8,7 @@ description: >-
   freshly acquired vehicle reads speed 0 — the wheels stand still until the
   Helm feeds the burner.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

@@ -10,6 +10,7 @@ description: >-
   acquired vehicle reads 0/4 (the default-1 acquirer is retired) and a seated
   player reads 1/4.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Unacquired: the seat offers do not exist at all (structural gate on the
