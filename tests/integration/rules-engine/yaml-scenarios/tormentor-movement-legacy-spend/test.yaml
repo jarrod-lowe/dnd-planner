@@ -8,6 +8,7 @@ description: >-
   still expires at end of turn. The fresh Drive row spends the SHARED fact
   alone; remaining = total − the shared spend, never the legacy figure.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

@@ -8,6 +8,7 @@ description: >-
   like every leg: the row still records, the derived speed projecting the
   bonus the rules would not have allowed.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
   - dnd-5e-2024/action-economy
 steps:

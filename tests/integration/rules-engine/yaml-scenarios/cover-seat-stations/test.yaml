@@ -9,6 +9,7 @@ description: >-
   degree arrives per seat through the one effective derive — no per-station
   cover machinery anywhere.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - dnd-5e-2024/cover
   - dnd-5e-2024/ac
   - vehicles/tormentor

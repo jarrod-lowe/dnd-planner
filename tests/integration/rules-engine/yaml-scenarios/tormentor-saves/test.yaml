@@ -9,6 +9,7 @@ description: >-
   wrecked leg (recording a GM-called save is bookkeeping, like damage
   recording — the wrecked leg belongs to activity offers and repairs).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Unacquired: no vehicle, no save rows.

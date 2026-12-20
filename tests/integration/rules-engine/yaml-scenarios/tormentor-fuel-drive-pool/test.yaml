@@ -8,6 +8,7 @@ description: >-
   a soul coin in the burner the pool opens at 100 ft. and Drive is legal
   again; a Dash on top doubles whatever the fuel allows.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

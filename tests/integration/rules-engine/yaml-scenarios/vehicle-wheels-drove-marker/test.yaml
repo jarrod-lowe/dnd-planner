@@ -9,6 +9,7 @@ description: >-
   spend. Owning both vehicles is legal; the marker never crosses vehicles,
   and the turn's end closes every machine's wheels together.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - vehicles/demon-grinder
   - dnd-5e-2024/action-economy

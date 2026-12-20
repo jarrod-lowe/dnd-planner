@@ -10,6 +10,7 @@ description: >-
   stays put). Leaving evicts by key, and leaving while not seated is the
   shared illegal-but-committable not-seated path.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Unacquired: the seat offers do not exist at all (structural gate on the

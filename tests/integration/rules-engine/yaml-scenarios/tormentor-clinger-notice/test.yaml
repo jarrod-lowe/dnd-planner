@@ -7,6 +7,7 @@ description: >-
   withdrawn by leaving the seat or abandoning the vehicle. Own wording, no
   invented DC or frequency.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Acquired but not clinging: no notice — nothing to know.

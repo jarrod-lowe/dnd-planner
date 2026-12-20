@@ -8,6 +8,7 @@ description: >-
   records (the pool reads full again) but the destroyed wreck is PERMANENT —
   only re-acquiring clears it.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

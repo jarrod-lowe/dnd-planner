@@ -8,6 +8,7 @@ description: >-
   replacement), and taking the passenger seat while holding the harpoon seat
   is the same illegal path mirrored.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

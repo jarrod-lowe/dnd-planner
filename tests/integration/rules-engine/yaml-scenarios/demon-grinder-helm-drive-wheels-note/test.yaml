@@ -13,6 +13,7 @@ description: >-
   carries no second move trait, so no scythes roll row and no scythes chip
   ever surface on it.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
   - dnd-5e-2024/action-economy
 steps:

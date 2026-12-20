@@ -8,6 +8,7 @@ description: >-
   no-op). Leaving while seated clears the seat fact (and used falls with it)
   without touching the occupancy or any other vehicle state.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

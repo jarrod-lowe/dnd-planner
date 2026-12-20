@@ -6,6 +6,7 @@ description: >-
   replacement — a re-acquired vehicle starts with NO clinger and NO notice,
   used 0/4 until someone sits or clings.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

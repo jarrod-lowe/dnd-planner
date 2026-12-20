@@ -7,6 +7,7 @@ description: >-
   19 motionless), which is what lets a legacy persisted acquire's stale ac.value
   sit inert instead of two-writer conflicting.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Unacquired: no derived AC (the pool derives settle to 0; the panel gates on

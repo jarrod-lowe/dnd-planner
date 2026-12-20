@@ -7,6 +7,7 @@ description: >-
   while clearing every baked fact, so the derived pool reads 0/0 and the
   vehicle's recorders go with the panel. No notice stands on a fresh acquire.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

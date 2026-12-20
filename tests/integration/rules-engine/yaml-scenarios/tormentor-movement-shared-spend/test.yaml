@@ -9,6 +9,7 @@ description: >-
   dashed total rises while the shared spend does not, and the spend's keyless
   endOfTurn shape is unchanged — the pool resets with the turn as always.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

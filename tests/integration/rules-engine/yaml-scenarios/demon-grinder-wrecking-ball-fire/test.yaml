@@ -16,6 +16,7 @@ description: >-
   player's full ACTION and nothing else, the seat stays taken, and on a
   wreck the shared wrecked leg composes with the note beside it.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
   - dnd-5e-2024/action-economy
 steps:

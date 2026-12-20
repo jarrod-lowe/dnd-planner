@@ -10,6 +10,7 @@ description: >-
   economy and the doubling are unchanged, and abandon still clears the
   dashed/movement state with the acquire.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

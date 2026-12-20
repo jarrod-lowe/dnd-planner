@@ -13,6 +13,7 @@ description: >-
   Helm seat is held; NO Juke exists anywhere (the stat block carries no
   Reaction). NO passenger or clinger station exists on this vehicle.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   # Unacquired: the seat offers and the station's actions do not exist at all.

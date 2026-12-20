@@ -159,113 +159,37 @@ ruleGroups:
             equal to 2d8 plus the spell''s level.
 
             '
-  - id: otherworldly-slam-detail
-    translations:
-      en:
-        name: Otherworldly Slam
-        description: Detail text for the Otherworldly Slam action
-        keywords:
-          - otherworldly slam
-          - steed
-          - attack
-      en-x-tlh:
-        name: Otherworldly Slam
-        description: Detail text for the Otherworldly Slam action
-        keywords:
-          - otherworldly slam
-          - steed
-    detail:
-      key: action/otherworldly-slam
-      source: srd52
-      translations:
-        en:
-          meta: Otherworldly Steed Action
-          body: '*Otherworldly Slam.* Melee Attack Roll: Bonus equals your spell attack
-            modifier, reach 5 ft. *Hit:* 1d8 plus the spell''s level of Radiant (Celestial),
-            Psychic (Fey), or Necrotic (Fiend) damage.'
-  - id: healing-touch-detail
-    translations:
-      en:
-        name: Healing Touch
-        description: Detail text for the Healing Touch bonus action
-        keywords:
-          - healing touch
-          - steed
-          - bonus action
-          - celestial
-          - heal
-      en-x-tlh:
-        name: Healing Touch
-        description: Detail text for the Healing Touch bonus action
-        keywords:
-          - healing touch
-          - steed
-          - bonus action
-          - heal
-    detail:
-      key: action/healing-touch
-      source: srd52
-      translations:
-        en:
-          meta: Otherworldly Steed Bonus Action
-          body: '*Healing Touch (Celestial Only; Recharges after a Long Rest).* One
-            creature within 5 feet of the steed regains a number of Hit Points equal
-            to 2d8 plus the spell''s level.'
-  - id: fey-step-detail
-    translations:
-      en:
-        name: Fey Step
-        description: Detail text for the Fey Step bonus action
-        keywords:
-          - fey step
-          - steed
-          - bonus action
-          - fey
-          - teleport
-      en-x-tlh:
-        name: Fey Step
-        description: Detail text for the Fey Step bonus action
-        keywords:
-          - fey step
-          - steed
-          - bonus action
-          - teleport
-    detail:
-      key: action/fey-step
-      source: srd52
-      translations:
-        en:
-          meta: Otherworldly Steed Bonus Action
-          body: '*Fey Step (Fey Only; Recharges after a Long Rest).* The steed teleports,
-            along with its rider, to an unoccupied space of your choice up to 60 feet
-            away from itself.'
-  - id: fell-glare-detail
-    translations:
-      en:
-        name: Fell Glare
-        description: Detail text for the Fell Glare bonus action
-        keywords:
-          - fell glare
-          - steed
-          - bonus action
-          - fiend
-          - frightened
-          - save
-      en-x-tlh:
-        name: Fell Glare
-        description: Detail text for the Fell Glare bonus action
-        keywords:
-          - fell glare
-          - steed
-          - bonus action
-          - frightened
-    detail:
-      key: action/fell-glare
-      source: srd52
-      translations:
-        en:
-          meta: Otherworldly Steed Bonus Action
-          body: '*Fell Glare (Fiend Only; Recharges after a Long Rest).* *Wisdom Saving
-            Throw:* DC equals your spell save DC, one creature within 60 feet the
-            steed can see. *Failure:* The target has the Frightened condition until
-            the end of your next turn.'
+    details:
+      - key: action/otherworldly-slam
+        source: srd52
+        translations:
+          en:
+            meta: Otherworldly Steed Action
+            body: '*Otherworldly Slam.* Melee Attack Roll: Bonus equals your spell attack
+              modifier, reach 5 ft. *Hit:* 1d8 plus the spell''s level of Radiant (Celestial),
+              Psychic (Fey), or Necrotic (Fiend) damage.'
+      - key: action/healing-touch
+        source: srd52
+        translations:
+          en:
+            meta: Otherworldly Steed Bonus Action
+            body: '*Healing Touch (Celestial Only; Recharges after a Long Rest).* One
+              creature within 5 feet of the steed regains a number of Hit Points equal
+              to 2d8 plus the spell''s level.'
+      - key: action/fey-step
+        source: srd52
+        translations:
+          en:
+            meta: Otherworldly Steed Bonus Action
+            body: '*Fey Step (Fey Only; Recharges after a Long Rest).* The steed teleports,
+              along with its rider, to an unoccupied space of your choice up to 60 feet
+              away from itself.'
+      - key: action/fell-glare
+        source: srd52
+        translations:
+          en:
+            meta: Otherworldly Steed Bonus Action
+            body: '*Fell Glare (Fiend Only; Recharges after a Long Rest).* *Wisdom Saving
+              Throw:* DC equals your spell save DC, one creature within 60 feet the
+              steed can see. *Failure:* The target has the Frightened condition until
+              the end of your next turn.'

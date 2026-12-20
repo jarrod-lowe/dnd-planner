@@ -114,6 +114,7 @@ const LOADERS: Record<string, () => Promise<{ default: RuleModule }>> = {
   'spell-searing-smite': () => import('./rules/searing-smite'),
   'spell-cure-wounds': () => import('./rules/cure-wounds'),
   'spell-detect-evil-and-good': () => import('./rules/detect-evil-and-good'),
+  'infernal-vehicle': () => import('./rules/vehicle-infernal-shared'),
   tormentor: () => import('./rules/vehicle-tormentor'),
   'demon-grinder': () => import('./rules/vehicle-demon-grinder')
 };

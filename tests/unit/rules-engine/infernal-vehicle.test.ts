@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   endTurn,
-  evaluate,
+  evaluate as evaluateEngine,
   type EffectInstance,
   type FactReader,
   type Offer
@@ -13,6 +13,7 @@ import {
   infernalAcquireEffect,
   type InfernalVehicleSpec
 } from '$lib/rules-engine/rules/infernal-vehicle';
+import infernalVehicleShared from '$lib/rules-engine/rules/vehicle-infernal-shared';
 import coreEvents from '$lib/rules-engine/rules/core-events';
 import hp from '$lib/rules-engine/rules/hp';
 import findSteed, { steedEffect } from '$lib/rules-engine/rules/find-steed';
@@ -40,6 +41,19 @@ import tlh from '$lib/i18n/en-x-tlh/common.json';
  * panels — and asserts every key resolves in BOTH locales, restoring the guard
  * the templating moved out of static reach.
  */
+
+/**
+ * Every evaluation carries the SHARED `infernal-vehicle` module, as in the app
+ * (every vehicle rule group `requires` it): it derives
+ * `companion.vehicle.seated` from the vehicles' summed seat counts, which the
+ * take-seat exclusivity leg reads.
+ */
+function evaluate(
+  input: Parameters<typeof evaluateEngine>[0],
+  opts?: Parameters<typeof evaluateEngine>[1]
+): ReturnType<typeof evaluateEngine> {
+  return evaluateEngine({ ...input, modules: [...input.modules, infernalVehicleShared] }, opts);
+}
 
 const SPEC_ID = 'infernal-test';
 const SUBJECT = 'infernal-test';
@@ -555,20 +569,21 @@ describe('factory: the movement spend is ONE shared player-level pool', () => {
 });
 
 /**
- * ONE SEAT PER PLAYER, ACROSS ALL VEHICLES — Demon Grinder PR-4. The
- * exclusivity leg's reader is the factory's REGISTRY of every built spec
- * (`VEHICLE_SPECS` in infernal-vehicle.ts), never the one spec behind the
- * offer: `buildInfernalVehicle` is every vehicle module's entry point (each
- * rule group calls it at its module top level), so a spec joins the registry
- * the moment its module loads, and a player holding ANY station of ANY loaded
- * vehicle cannot take a seat on another — the GLOBAL one-seat rule the plan
- * settled beside per-vehicle ownership (owning one of EACH vehicle is legal).
- * A later vehicle is DATA-ONLY here: its spec registers itself, and no
- * vehicle list exists anywhere to update. Both fixtures below are deliberately
- * NOT the shipped vehicles (the shipped pair is pinned in
- * demon-grinder-ui.test.ts with the real modules).
+ * ONE SEAT PER PLAYER, ACROSS ALL VEHICLES — Demon Grinder PR-4. The rule is
+ * DATAFLOW through a shared fact, never a list of vehicles: every module the
+ * factory builds CONTRIBUTES how many of its seats the player holds to
+ * `companion.vehicle.seats.held` (`combine: 'sum'`), the shared
+ * `infernal-vehicle` module (vehicle-infernal-shared.ts, which every vehicle
+ * rule group requires) derives `companion.vehicle.seated` from that sum, and
+ * every take-seat offer's exclusivity leg reads `seated`. So a player holding
+ * ANY station of ANY loaded vehicle cannot take a seat on another — the GLOBAL
+ * one-seat rule the plan settled beside per-vehicle ownership (owning one of
+ * EACH vehicle is legal). A later vehicle is DATA-ONLY here: its contribution
+ * joins the sum, and no vehicle list exists anywhere to update. Both fixtures
+ * below are deliberately NOT the shipped vehicles (the shipped pair is pinned
+ * in demon-grinder-ui.test.ts with the real modules).
  */
-describe('factory: one seat per player ACROSS vehicles (the spec registry)', () => {
+describe('factory: one seat per player ACROSS vehicles (the shared seated fact)', () => {
   /** A committed seat effect for a station on a spec (the take's advertise). */
   const heldSeat = (spec: InfernalVehicleSpec, station: string): EffectInstance => ({
     id: `effect-${spec.id}-seat-${station}`,
@@ -620,7 +635,7 @@ describe('factory: one seat per player ACROSS vehicles (the spec registry)', () 
 
   it('the leg is satisfied only by SEAT facts — a foreign vehicle with none held stays legal', () => {
     // Both vehicles acquired, nobody seated anywhere: the take is legal (the
-    // registry enumerates stations, but an unheld seat contributes nothing).
+    // seat-count sum reads 0: an unheld seat contributes nothing).
     const out = evaluate({
       modules: [buildInfernalVehicle(TEST_SPEC), buildInfernalVehicle(SECOND_SPEC)],
       committed: [infernalAcquireEffect(TEST_SPEC), infernalAcquireEffect(SECOND_SPEC)]

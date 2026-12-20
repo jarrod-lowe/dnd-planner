@@ -8,6 +8,7 @@ description: >-
   21 <-> 19 at once, and abandon clears the record with the rest of the panel.
   Unacquired, the offer does not exist (structural gate on the acquire).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Unacquired: the vehicle record does not exist at all.

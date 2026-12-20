@@ -12,6 +12,7 @@ description: >-
   mount-chip removal path declares the same eviction via the acquire effect's
   dependents (unit-pinned, not assertible here).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

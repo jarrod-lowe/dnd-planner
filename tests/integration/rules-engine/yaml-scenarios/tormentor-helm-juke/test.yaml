@@ -9,6 +9,7 @@ description: >-
   still spends, the over-commit reading negative until the turn ends. The
   action pool is never touched — a reaction is a reaction.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

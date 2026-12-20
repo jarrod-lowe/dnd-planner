@@ -12,6 +12,7 @@ description: >-
   marker; illegal-but-committable, the engine's contract), turning legal in
   the same fold as a Drive and closing again with the turn.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

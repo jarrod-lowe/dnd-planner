@@ -8,6 +8,7 @@ description: >-
   visible and applicable with its diagnostic, a planned-anyway row still
   spends the reaction, and fuel or righting the vehicle restores legality.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

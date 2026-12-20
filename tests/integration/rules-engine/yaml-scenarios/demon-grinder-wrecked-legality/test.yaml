@@ -11,6 +11,7 @@ description: >-
   unconditional risk note beside the error). Bookkeeping DELIBERATELY stays
   legal on a wreck: recording DAMAGE and taking/leaving SEATS.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
   - dnd-5e-2024/action-economy
 steps:

@@ -1,13 +1,17 @@
 # yaml-language-server: $schema=../schema.json
 ruleGroups:
   - id: tormentor
-    # ONE rule group for the whole Tormentor; each later vehicle is its OWN
-    # rule group (the settled design — per-vehicle groups on the shared
-    # infernal-vehicle factory, not a shared group with per-vehicle subjects).
-    # Acquiring is equipping a vehicle, not manning a station (the
-    # Damage-Control seat fiction is retired). Ungated: available to every
-    # character (acquire legality is not checked — multiple acquisitions are
-    # illegal-but-possible).
+    # ONE rule group for the WHOLE Tormentor — a rule group is the coherent
+    # thing a player adds to their character, so every feature of the vehicle
+    # (its stations, records, and every flip text in `details` below) rides
+    # this one group. Each other vehicle is its OWN group; what every infernal
+    # vehicle shares is the infernal-vehicle group, pulled in by `requires`
+    # (the load-time self-heal delivers it to characters that already have
+    # the Tormentor). Acquiring is equipping a vehicle, not manning a station.
+    # Ungated: available to every character (acquire legality is not checked
+    # — multiple acquisitions are illegal-but-possible).
+    requires:
+      - infernal-vehicle
     translations:
       en:
         name: Tormentor
@@ -19,6 +23,9 @@ ruleGroups:
           - acquire
           - abandon
           - mount
+          - helm
+          - harpoon
+          - clinger
       en-x-tlh:
         name: Duj Sep
         description: Duj Sep SuvwI' Duj. Duj Sep yISuq 'ej AC, HP, Do, ngIS
@@ -29,6 +36,9 @@ ruleGroups:
           - acquire
           - abandon
           - mount
+          - helm
+          - harpoon
+          - clinger
     # The Tormentor is not SRD content: this detail is our own wording —
     # numbers and short factual phrases only, never trait prose. It reads
     # in-world (the vehicle and its numbers); nothing about the app.
@@ -70,307 +80,156 @@ ruleGroups:
             **Juke.** The driver can spend their reaction, while the
             Tormentor is able to move, to gain advantage on a Dexterity
             saving throw.
-  # The vehicle's OWN prone text — the flip target for both prone offers and
-  # the prone chip. A catalog-only entry (the find-steed `*-detail` pattern):
-  # it exists to publish the detail JSON and contributes nothing to play.
-  # Like the stat block above, our own wording (the Tormentor is not SRD) in
-  # an in-world voice — the player's condition/prone prose would promise a
-  # war machine crawling and righting itself at the cost of movement.
-  - id: tormentor-prone-detail
-    translations:
-      en:
-        name: Prone (Tormentor)
-        description: Detail text for the Tormentor's fallen-prone condition
-        keywords:
-          - prone
-          - tormentor
-          - vehicle
-          - fallen
-          - flip upright
-          - knocked down
-          - condition
-      en-x-tlh:
-        name: Prone (Tormentor)
-        description: Detail text for the Tormentor's fallen-prone condition
-        keywords:
-          - prone
-          - tormentor
-          - vehicle
-          - fallen
-          - flip upright
-          - condition
-    detail:
-      key: vehicle/tormentor-prone
-      source: custom
-      translations:
-        en:
-          meta: Vehicle Condition
-          body: |
-            **Fallen Prone.** Even a war machine can be knocked flat. Tipped
-            onto its side — by a crash, a collision, or a blow too heavy to
-            shrug off — the Tormentor has fallen prone, and its bladed iron
-            wheels are off the ground.
+    details:
+      # The vehicle's OWN prone text — the flip target for both prone offers and
+      # the prone chip. It publishes the detail JSON and contributes nothing to
+      # play.
+      # Like the stat block above, our own wording (the Tormentor is not SRD) in
+      # an in-world voice — the player's condition/prone prose would promise a
+      # war machine crawling and righting itself at the cost of movement.
+      - key: vehicle/tormentor-prone
+        source: custom
+        translations:
+          en:
+            meta: Vehicle Condition
+            body: |
+              **Fallen Prone.** Even a war machine can be knocked flat. Tipped
+              onto its side — by a crash, a collision, or a blow too heavy to
+              shrug off — the Tormentor has fallen prone, and its bladed iron
+              wheels are off the ground.
 
-            **Prone Deficiency.** The Tormentor is a vehicle, not a creature,
-            and it cannot right itself. It cannot crawl, and no amount of
-            movement lifts it: fallen prone, it can do nothing. It stays on
-            its side through every turn and every rest, until something
-            flips it upright.
+              **Prone Deficiency.** The Tormentor is a vehicle, not a creature,
+              and it cannot right itself. It cannot crawl, and no amount of
+              movement lifts it: fallen prone, it can do nothing. It stays on
+              its side through every turn and every rest, until something
+              flips it upright.
 
-            **The Way Clear.** Flipping the war machine upright is the one
-            way out of the condition — its crew hauling it over, or allies
-            heaving together. The moment its wheels are back under it, the
-            Tormentor is upright and ready to roll again.
-  # The DAMAGE recorder's flip detail — the settled home for the stat block's
-  # damage semantics (threshold, mishap): nothing here behaves differently
-  # beyond the threshold the recorder gates on, so the explanation rides the
-  # offer instead of standing notices. The IMMUNITIES list stands on the
-  # recorder panel itself (PR-9's spec-generated note), not in this prose —
-  # a hand-written list here could only drift from the spec data. A
-  # catalog-only entry like the prone detail above: our own wording (the
-  # Tormentor is not SRD), in-world voice, numbers and short factual phrases
-  # only.
-  - id: tormentor-damage-detail
-    translations:
-      en:
-        name: Damage (Tormentor)
-        description: Detail text for recording damage against the Tormentor
-        keywords:
-          - damage
-          - tormentor
-          - vehicle
-          - threshold
-          - immunity
-          - mishap
-          - repairs
-      en-x-tlh:
-        name: Damage (Tormentor)
-        description: Detail text for recording damage against the Tormentor
-        keywords:
-          - damage
-          - tormentor
-          - vehicle
-          - threshold
-          - immunity
-          - mishap
-          - repairs
-    detail:
-      key: vehicle/tormentor-damage
-      source: custom
-      translations:
-        en:
-          meta: Vehicle Damage
-          body: |
-            The Tormentor is a huge war machine of bladed iron, and damage
-            against it does not land the way it does against flesh.
+              **The Way Clear.** Flipping the war machine upright is the one
+              way out of the condition — its crew hauling it over, or allies
+              heaving together. The moment its wheels are back under it, the
+              Tormentor is upright and ready to roll again.
+      # The DAMAGE recorder's flip detail — the settled home for the stat block's
+      # damage semantics (threshold, mishap): nothing here behaves differently
+      # beyond the threshold the recorder gates on, so the explanation rides the
+      # offer instead of standing notices. The IMMUNITIES list stands on the
+      # recorder panel itself (PR-9's spec-generated note), not in this prose —
+      # a hand-written list here could only drift from the spec data. A
+      # flip detail like the prone detail above: our own wording (the
+      # Tormentor is not SRD), in-world voice, numbers and short factual phrases
+      # only.
+      - key: vehicle/tormentor-damage
+        source: custom
+        translations:
+          en:
+            meta: Vehicle Damage
+            body: |
+              The Tormentor is a huge war machine of bladed iron, and damage
+              against it does not land the way it does against flesh.
 
-            **Damage Threshold 10.** A blow that deals less than ten damage
-            leaves the Tormentor unmarked — record the blow as it is called
-            and nothing is taken; the swing simply bounces off the armour
-            plate. A blow of ten or more lands in full: the threshold is a
-            floor, not a cap, and never subtracts from what gets through. To
-            land a correction beneath the threshold, ignore it for that one
-            record.
+              **Damage Threshold 10.** A blow that deals less than ten damage
+              leaves the Tormentor unmarked — record the blow as it is called
+              and nothing is taken; the swing simply bounces off the armour
+              plate. A blow of ten or more lands in full: the threshold is a
+              floor, not a cap, and never subtracts from what gets through. To
+              land a correction beneath the threshold, ignore it for that one
+              record.
 
-            **Mishap Threshold 20.** A single source that deals twenty or more
-            damage to the Tormentor triggers a mishap — consult the
-            mishap table for what breaks loose.
-  # The HARPOON FLINGER's flip detail — linked from the fire offer. A
-  # catalog-only entry like the prone and damage details above: our own
-  # wording (the Tormentor is not SRD), in-world voice for the numbers, plus
-  # the one app-facing note the settled plan calls for (ammunition is
-  # display-only). 120 ft. and one target live here and in the offer copy,
-  # not in range machinery.
-  - id: tormentor-harpoon-detail
-    translations:
-      en:
-        name: Harpoon Flinger (Tormentor)
-        description: Detail text for firing the Tormentor's Harpoon Flinger
-        keywords:
-          - harpoon
-          - flinger
-          - tormentor
-          - vehicle
-          - attack
-          - piercing
-          - ranged
-      en-x-tlh:
-        name: Harpoon Flinger (Tormentor)
-        description: Detail text for firing the Tormentor's Harpoon Flinger
-        keywords:
-          - harpoon
-          - flinger
-          - tormentor
-          - vehicle
-          - attack
-          - piercing
-          - ranged
-    detail:
-      key: vehicle/tormentor-harpoon
-      source: custom
-      translations:
-        en:
-          meta: Vehicle Weapon
-          fields:
-            - labelKey: rules.field.range
-              value: 120 ft.
-            - labelKey: rules.field.damage
-              value: 2d8+2 piercing
-          body: |
-            **Harpoon Flinger.** A ranged weapon attack: +7 to hit, range
-            120 ft., one target, 2d8+2 piercing damage on a hit. The attack
-            is made with an action while you hold the Harpoon Flinger seat.
+              **Mishap Threshold 20.** A single source that deals twenty or more
+              damage to the Tormentor triggers a mishap — consult the
+              mishap table for what breaks loose.
+      # The HARPOON FLINGER's flip detail — linked from the fire offer. A
+      # flip detail like the prone and damage details above: our own
+      # wording (the Tormentor is not SRD), in-world voice for the numbers, plus
+      # the one app-facing note the settled plan calls for (ammunition is
+      # display-only). 120 ft. and one target live here and in the offer copy,
+      # not in range machinery.
+      - key: vehicle/tormentor-harpoon
+        source: custom
+        translations:
+          en:
+            meta: Vehicle Weapon
+            fields:
+              - labelKey: rules.field.range
+                value: 120 ft.
+              - labelKey: rules.field.damage
+                value: 2d8+2 piercing
+            body: |
+              **Harpoon Flinger.** A ranged weapon attack: +7 to hit, range
+              120 ft., one target, 2d8+2 piercing damage on a hit. The attack
+              is made with an action while you hold the Harpoon Flinger seat.
 
-            **Magic Weapons.** The flinger's harpoons are magical.
+              **Magic Weapons.** The flinger's harpoons are magical.
 
-            **Ammunition.** The flinger's rack carries 10 harpoons. The app
-            does not track how many have been fired — spent harpoons and
-            reloads are the crew's bookkeeping.
-  # The HELM's flip detail — linked from the Drive, Dash and Juke offers. A
-  # catalog-only entry like the harpoon's: our own wording (the Tormentor is
-  # not SRD), in-world voice for what the driver does, plus the Dash rule —
-  # the 2024-format stat block takes the vehicle's Dash as a bonus action
-  # under a per-encounter cap (3 + its Constitution modifier; each Dash
-  # beyond that risks damaging the vehicle), the rule stated without baking
-  # the computed total. The stat block's three-quarters cover for the Helm
-  # crew stays out: cover is the table's business here.
-  - id: tormentor-helm-detail
-    translations:
-      en:
-        name: Helm (Tormentor)
-        description: Detail text for driving the Tormentor from the Helm
-        keywords:
-          - helm
-          - drive
-          - dash
-          - juke
-          - tormentor
-          - vehicle
-          - driver
-          - steer
-      en-x-tlh:
-        name: Helm (Tormentor)
-        description: Detail text for driving the Tormentor from the Helm
-        keywords:
-          - helm
-          - drive
-          - dash
-          - juke
-          - tormentor
-          - vehicle
-          - driver
-    detail:
-      key: vehicle/tormentor-helm
-      source: custom
-      translations:
-        en:
-          meta: Vehicle Station
-          body: |
-            **Helm.** The Helm takes one crew member, and its driver holds the
-            war machine's handle: **Drive** spends the driver's action
-            steering the Tormentor through the turn.
+              **Ammunition.** The flinger's rack carries 10 harpoons. The app
+              does not track how many have been fired — spent harpoons and
+              reloads are the crew's bookkeeping.
+      # The HELM's flip detail — linked from the Drive, Dash and Juke offers. A
+      # flip detail like the harpoon's: our own wording (the Tormentor is
+      # not SRD), in-world voice for what the driver does, plus the Dash rule —
+      # the 2024-format stat block takes the vehicle's Dash as a bonus action
+      # under a per-encounter cap (3 + its Constitution modifier; each Dash
+      # beyond that risks damaging the vehicle), the rule stated without baking
+      # the computed total. The stat block's three-quarters cover for the Helm
+      # crew stays out: cover is the table's business here.
+      - key: vehicle/tormentor-helm
+        source: custom
+        translations:
+          en:
+            meta: Vehicle Station
+            body: |
+              **Helm.** The Helm takes one crew member, and its driver holds the
+              war machine's handle: **Drive** spends the driver's action
+              steering the Tormentor through the turn.
 
-            **Dash.** The driver can spend a bonus action pushing the
-            Tormentor flat out, doubling its movement for the turn. Each
-            encounter the vehicle can Dash 3 times plus its Constitution
-            modifier; each Dash beyond that runs the risk of damaging the
-            vehicle.
+              **Dash.** The driver can spend a bonus action pushing the
+              Tormentor flat out, doubling its movement for the turn. Each
+              encounter the vehicle can Dash 3 times plus its Constitution
+              modifier; each Dash beyond that runs the risk of damaging the
+              vehicle.
 
-            **Juke.** The driver can spend their reaction to swerve the
-            Tormentor, gaining advantage on a Dexterity saving throw. The
-            swerve needs the machine rolling: the Tormentor can juke only
-            while it is able to move.
-  # The FUEL and BOOST records' flip detail — linked from both PR-D offers. A
-  # catalog-only entry like the helm's: our own wording (the Tormentor is not
-  # SRD), in-world voice for the fuels and their speeds, the boost rule, and
-  # the bonus-action cost of each. The 1-minute duration is copy only —
-  # nothing times it for the crew; when the minute is up, the driver records
-  # the boost as spent (sets it back to none).
-  - id: tormentor-fuel-detail
-    translations:
-      en:
-        name: Fuel and Boost (Tormentor)
-        description: Detail text for the Tormentor's fuel and boost records
-        keywords:
-          - fuel
-          - boost
-          - soul coin
-          - demon ichor
-          - tormentor
-          - vehicle
-          - speed
-          - burner
-      en-x-tlh:
-        name: Fuel and Boost (Tormentor)
-        description: Detail text for the Tormentor's fuel and boost records
-        keywords:
-          - fuel
-          - boost
-          - soul coin
-          - demon ichor
-          - tormentor
-          - vehicle
-          - speed
-          - burner
-    detail:
-      key: vehicle/tormentor-fuel
-      source: custom
-      translations:
-        en:
-          meta: Vehicle Fuel
-          body: |
-            **Fuel.** The Tormentor runs on what its crew feeds the burner:
-            no fuel and its wheels stand still (Speed 0), a soul coin drives
-            it at 100 ft., and a flask of demon ichor burns at 80 ft.
-            Setting the fuel takes a bonus action at the Helm.
+              **Juke.** The driver can spend their reaction to swerve the
+              Tormentor, gaining advantage on a Dexterity saving throw. The
+              swerve needs the machine rolling: the Tormentor can juke only
+              while it is able to move.
+      # The FUEL and BOOST records' flip detail — linked from both PR-D offers. A
+      # flip detail like the helm's: our own wording (the Tormentor is not
+      # SRD), in-world voice for the fuels and their speeds, the boost rule, and
+      # the bonus-action cost of each. The 1-minute duration is copy only —
+      # nothing times it for the crew; when the minute is up, the driver records
+      # the boost as spent (sets it back to none).
+      - key: vehicle/tormentor-fuel
+        source: custom
+        translations:
+          en:
+            meta: Vehicle Fuel
+            body: |
+              **Fuel.** The Tormentor runs on what its crew feeds the burner:
+              no fuel and its wheels stand still (Speed 0), a soul coin drives
+              it at 100 ft., and a flask of demon ichor burns at 80 ft.
+              Setting the fuel takes a bonus action at the Helm.
 
-            **Boost.** A flask of demon ichor poured into the boost tank
-            takes a bonus action at the Helm and adds 30 ft. to the
-            Tormentor's speed for 1 minute. The boost only burns while the
-            machine runs on a soul coin. Nothing counts the minute for the
-            crew: when it runs out, the driver records the boost as spent.
-  # The CLINGER's flip detail — linked from the take-clinger offer. A
-  # catalog-only entry like the others: our own wording (the Tormentor is not
-  # SRD), in-world voice. The station's one rule (Dexterity checks to stay
-  # attached in combat) is stated with NO DC and NO frequency — the stat
-  # block gives neither; the GM adjudicates — and the capacity-free fact
-  # rides beside it.
-  - id: tormentor-clinger-detail
-    translations:
-      en:
-        name: Clinger (Tormentor)
-        description: Detail text for clinging to the outside of the Tormentor
-        keywords:
-          - clinger
-          - clinging
-          - tormentor
-          - vehicle
-          - outside
-          - dexterity
-          - hang on
-      en-x-tlh:
-        name: Clinger (Tormentor)
-        description: Detail text for clinging to the outside of the Tormentor
-        keywords:
-          - clinger
-          - clinging
-          - tormentor
-          - vehicle
-          - outside
-          - dexterity
-          - hang on
-    detail:
-      key: vehicle/tormentor-clinger
-      source: custom
-      translations:
-        en:
-          meta: Vehicle Station
-          body: |
-            **Clinger.** A rider who cannot fit inside can still ride the
-            Tormentor: a clinger hangs on to the war machine's outside,
-            finding hand- and footholds on its iron hide. A clinger takes no
-            seat — they do not count against the vehicle's creature
-            capacity.
+              **Boost.** A flask of demon ichor poured into the boost tank
+              takes a bonus action at the Helm and adds 30 ft. to the
+              Tormentor's speed for 1 minute. The boost only burns while the
+              machine runs on a soul coin. Nothing counts the minute for the
+              crew: when it runs out, the driver records the boost as spent.
+      # The CLINGER's flip detail — linked from the take-clinger offer. A
+      # flip detail like the others: our own wording (the Tormentor is not
+      # SRD), in-world voice. The station's one rule (Dexterity checks to stay
+      # attached in combat) is stated with NO DC and NO frequency — the stat
+      # block gives neither; the GM adjudicates — and the capacity-free fact
+      # rides beside it.
+      - key: vehicle/tormentor-clinger
+        source: custom
+        translations:
+          en:
+            meta: Vehicle Station
+            body: |
+              **Clinger.** A rider who cannot fit inside can still ride the
+              Tormentor: a clinger hangs on to the war machine's outside,
+              finding hand- and footholds on its iron hide. A clinger takes no
+              seat — they do not count against the vehicle's creature
+              capacity.
 
-            **Hanging On.** While the Tormentor is in combat, a clinger must
-            make Dexterity checks to stay attached.
+              **Hanging On.** While the Tormentor is in combat, a clinger must
+              make Dexterity checks to stay attached.

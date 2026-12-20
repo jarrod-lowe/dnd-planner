@@ -15,6 +15,7 @@ description: >-
   the VEHICLE's +ADD panel available: the abandon offer appears under the
   vehicle's subject, in the free section, gated on the acquire.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   # Unacquired: the player-side acquire exists, the vehicle panel does not —

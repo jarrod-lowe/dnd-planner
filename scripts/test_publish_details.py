@@ -196,6 +196,44 @@ class TestExtractDetails:
         assert tlh_detail["meta"] == "tlhIngan Hol"
         assert tlh_detail["body"] == [{"text": ["tlhIngan text."]}]
 
+    def test_details_list_publishes_every_entry(self):
+        """A rule group's `details` list publishes each entry beside its `detail`."""
+        data = _make_rule_group(
+            detail=_flat_detail(key="vehicle/tormentor", source="custom", body="Stat block."),
+            details=[
+                _flat_detail(key="vehicle/tormentor-helm", source="custom", body="Helm."),
+                _flat_detail(key="vehicle/tormentor-fuel", source="custom", body="Fuel.", meta="Fuel"),
+            ],
+        )
+        results = extract_details([data])
+        assert [key for _, key, _ in results] == [
+            "vehicle/tormentor",
+            "vehicle/tormentor-helm",
+            "vehicle/tormentor-fuel",
+        ]
+        _, _, fuel = results[2]
+        assert fuel["meta"] == "Fuel"
+        assert fuel["body"] == [{"text": ["Fuel."]}]
+
+    def test_details_list_without_detail(self):
+        data = _make_rule_group(details=[_flat_detail(key="x/one", source="custom", body="One.")])
+        results = extract_details([data])
+        assert [key for _, key, _ in results] == ["x/one"]
+
+    def test_details_entry_missing_key_raises(self):
+        data = _make_rule_group(details=[{"source": "custom", "translations": {"en": {"body": "T"}}}])
+        with pytest.raises(ValueError, match="key"):
+            extract_details([data])
+
+    def test_duplicate_detail_key_raises(self):
+        """Two entries publishing one key would silently overwrite each other."""
+        data = _make_rule_group(
+            detail=_flat_detail(key="x/dup", source="custom", body="A."),
+            details=[_flat_detail(key="x/dup", source="custom", body="B.")],
+        )
+        with pytest.raises(ValueError, match="x/dup"):
+            extract_details([data])
+
 
 class TestPublishToDir:
     def test_writes_json_file(self, tmp_path):

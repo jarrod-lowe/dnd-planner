@@ -92,6 +92,7 @@ import shieldOfFaith from './rules/shield-of-faith';
 import searingSmite from './rules/searing-smite';
 import cureWounds from './rules/cure-wounds';
 import detectEvilAndGood from './rules/detect-evil-and-good';
+import vehicleInfernalShared from './rules/vehicle-infernal-shared';
 import vehicleTormentor from './rules/vehicle-tormentor';
 import vehicleDemonGrinder from './rules/vehicle-demon-grinder';
 
@@ -201,6 +202,7 @@ const MODULES: RuleModule[] = [
   searingSmite,
   cureWounds,
   detectEvilAndGood,
+  vehicleInfernalShared,
   vehicleTormentor,
   vehicleDemonGrinder
 ];

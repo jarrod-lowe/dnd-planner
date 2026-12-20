@@ -305,25 +305,20 @@ const VEHICLE_MOVEMENT_SPENT = 'companion.vehicle.movement.spent';
 const COVER_SEAT = 'cover.seat';
 
 /**
- * Every infernal-vehicle spec BUILT so far — the REGISTRY behind the one-seat-
- * per-player rule. `buildInfernalVehicle` is every vehicle module's entry
- * point (each rule group calls it at its module top level), so a spec joins
- * this map the moment its module loads, and the seat-exclusivity leg reads
- * the WHOLE map rather than the one spec behind the offer: a player holding
- * ANY station of ANY loaded vehicle cannot take a seat on another — the
- * GLOBAL one-seat rule the Demon Grinder plan settled beside per-vehicle
- * ownership (owning one of EACH vehicle rule group is legal). A later
- * vehicle is DATA-ONLY here: its spec registers itself, and no vehicle list
- * exists anywhere to update.
- *
- * Code-split note: Rollup emits this factory as ONE shared chunk every
- * vehicle chunk imports (see scripts/verify-chunks.mjs output), so the map is
- * a single instance per session however many vehicles load; a vehicle whose
- * chunk has not loaded contributes no seat facts to read, so an unloaded
- * vehicle is invisible to the leg by construction (and a character cannot
- * hold a seat on a vehicle whose group is not assigned).
+ * The ONE-SEAT-PER-PLAYER rule across every vehicle, as dataflow. Each
+ * vehicle CONTRIBUTES how many of its seats the player holds to
+ * VEHICLE_SEATS_HELD (`combine: 'sum'` — the COVER_SEAT shape, so no vehicle
+ * list exists anywhere), and the SHARED infernal-vehicle rule group
+ * (rules/vehicle-infernal-shared.ts — every vehicle group `requires` it)
+ * derives VEHICLE_SEATED from the count. Every take-seat offer's exclusivity
+ * leg reads VEHICLE_SEATED: a player holding ANY station of ANY loaded vehicle
+ * cannot take a seat on another, while owning one of EACH vehicle group stays
+ * legal. An unloaded vehicle contributes nothing, so it is invisible to the
+ * leg by construction. Literals mirrored in the shared module on purpose (a
+ * rule module importing another's chunk would break code-splitting).
  */
-const VEHICLE_SPECS = new Map<string, InfernalVehicleSpec>();
+const VEHICLE_SEATS_HELD = 'companion.vehicle.seats.held';
+const VEHICLE_SEATED = 'companion.vehicle.seated';
 
 /** The seat fact a station's effect writes on a given vehicle's stem. */
 const seatFactOn = (spec: InfernalVehicleSpec, station: string): string =>
@@ -434,10 +429,6 @@ export function buildInfernalVehicle(spec: InfernalVehicleSpec): RuleModule {
   if (spec.acMode && spec.flatAc !== undefined)
     throw new Error(`${id}: a spec sets acMode AND flatAc — pick one AC shape`);
 
-  // The spec joins the registry only once it has proven buildable (see
-  // VEHICLE_SPECS) — re-building the same id replaces, never doubles up.
-  VEHICLE_SPECS.set(spec.id, spec);
-
   // ── Effect ids and replacement keys (ONE live record each) ──
   const OCCUPANCY_EFFECT_ID = `effect-${id}-occupancy`;
   const OCCUPANCY_KEY = `${id}-occupancy`;
@@ -463,18 +454,15 @@ export function buildInfernalVehicle(spec: InfernalVehicleSpec): RuleModule {
 
   /**
    * True while the player holds ANY station's seat — on ANY loaded vehicle.
-   * One seat per player GLOBALLY: the reader enumerates the REGISTRY's every
-   * built spec (VEHICLE_SPECS — DG seats, and any later vehicle, are data-only
-   * joins), so a seat held on the Tormentor makes the Demon Grinder's takes
-   * illegal exactly like a seat held at another station of the same vehicle.
+   * One seat per player GLOBALLY: the shared infernal-vehicle group's
+   * VEHICLE_SEATED flag, derived from every vehicle's seat-count contribution,
+   * so a seat held on the Tormentor makes the Demon Grinder's takes illegal
+   * exactly like a seat held at another station of the same vehicle.
    * Re-taking the seat you hold is the same illegal-but-committable path. A
    * capacity-free station is exclusive like every station — capacity-free is
    * not seat-free.
    */
-  const seatedAnywhere = (f: FactReader): boolean =>
-    [...VEHICLE_SPECS.values()].some((s) =>
-      s.seats.some((seat) => f.num(seatFactOn(s, seat.station)) > 0)
-    );
+  const seatedAnywhere = (f: FactReader): boolean => f.num(VEHICLE_SEATED) > 0;
 
   /**
    * How many SEAT-CONSUMING seats the player holds — the capacity derive's seat
@@ -1693,6 +1681,18 @@ export function buildInfernalVehicle(spec: InfernalVehicleSpec): RuleModule {
             }
           ]
         : []),
+      // The SEAT-COUNT contribution (VEHICLE_SEATS_HELD above): how many of
+      // this vehicle's seats the player holds, `combine: 'sum'` so every
+      // vehicle co-writes the one player-level count the shared
+      // infernal-vehicle group turns into the one-seat flag. A derivation of
+      // the SEAT FACTS ALONE, like the cover contribution beside it — it falls
+      // with the seats (leave/abandon) with no wiring.
+      {
+        fact: VEHICLE_SEATS_HELD,
+        combine: 'sum' as const,
+        value: (f: FactReader): number =>
+          spec.seats.filter((seat) => f.num(seatFact(seat.station)) > 0).length
+      },
       // The FUEL and BOOST records, resolved (the AC-mode has-preference idiom
       // on DISTINCT recorded facts — the record writes `fuel.recorded`, NEVER
       // the derived current, so a keyed replacement can flip any value to any

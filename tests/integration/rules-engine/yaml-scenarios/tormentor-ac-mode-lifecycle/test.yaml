@@ -10,6 +10,7 @@ description: >-
   fact, so a record writing acMotionless itself could never flip a Motionless
   acquire back to Moving.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Acquire MOTIONLESS via the acquire selection, then record MOVING from the

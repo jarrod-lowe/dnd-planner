@@ -7,6 +7,7 @@ description: >-
   with the abandon fold. The types ride as the annotation's damageTypes list —
   the render site localizes them through the damage-type.* keys.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   - evaluate:

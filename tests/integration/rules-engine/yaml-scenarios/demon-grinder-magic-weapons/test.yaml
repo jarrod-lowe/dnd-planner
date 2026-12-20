@@ -6,6 +6,7 @@ description: >-
   wrecking ball and chomper alike. The mark stands while the vehicle is
   acquired and leaves with the abandon.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   - evaluate:

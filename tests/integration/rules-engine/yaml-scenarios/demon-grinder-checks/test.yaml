@@ -8,6 +8,7 @@ description: >-
   Absent while unacquired; free, ungated and — like the saves — deliberately NO
   wrecked leg (recording a GM-called check is bookkeeping).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/demon-grinder
 steps:
   # Unacquired: no vehicle, no check rows.

@@ -8,6 +8,7 @@ description: >-
   — and re-taking the Helm brings the offers back pre-showing the current
   fuel and boost.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:

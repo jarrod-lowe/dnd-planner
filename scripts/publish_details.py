@@ -77,28 +77,39 @@ def extract_details(rule_group_docs: list[dict]) -> list[tuple[str, str, dict]]:
         List of (locale, detail_key, item_detail_dict) tuples.
     """
     results: list[tuple[str, str, dict]] = []
+    seen_keys: set[str] = set()
     for doc in rule_group_docs:
         for rg in doc.get("ruleGroups", []):
-            detail = rg.get("detail")
-            if detail is None:
-                continue
-            for field in ("key", "source", "translations"):
-                if field not in detail:
-                    raise ValueError(
-                        f"Rule group '{rg.get('id', '?')}' detail missing required field: {field}"
-                    )
-            translations = detail["translations"]
-            for locale, locale_content in translations.items():
-                if "body" not in locale_content:
-                    raise ValueError(
-                        f"Rule group '{rg.get('id', '?')}' detail locale '{locale}' missing required field: body"
-                    )
-                item: dict = {"source": detail["source"], "body": parse_markdown_body(locale_content["body"])}
-                if "meta" in locale_content:
-                    item["meta"] = locale_content["meta"]
-                if "fields" in locale_content:
-                    item["fields"] = locale_content["fields"]
-                results.append((locale, detail["key"], item))
+            # A rule group publishes its `detail` (the group's own text) plus
+            # every entry of its `details` list (the flip texts its offers link).
+            entries = ([rg["detail"]] if rg.get("detail") is not None else []) + rg.get("details", [])
+            for detail in entries:
+                results.extend(_extract_one(rg, detail, seen_keys))
+    return results
+
+
+def _extract_one(rg: dict, detail: dict, seen_keys: set[str]) -> list[tuple[str, str, dict]]:
+    """Validate one detail block and return its per-locale entries."""
+    rg_id = rg.get("id", "?")
+    for field in ("key", "source", "translations"):
+        if field not in detail:
+            raise ValueError(f"Rule group '{rg_id}' detail missing required field: {field}")
+    key = detail["key"]
+    if key in seen_keys:
+        raise ValueError(f"Rule group '{rg_id}' publishes duplicate detail key: {key}")
+    seen_keys.add(key)
+    results: list[tuple[str, str, dict]] = []
+    for locale, locale_content in detail["translations"].items():
+        if "body" not in locale_content:
+            raise ValueError(
+                f"Rule group '{rg_id}' detail locale '{locale}' missing required field: body"
+            )
+        item: dict = {"source": detail["source"], "body": parse_markdown_body(locale_content["body"])}
+        if "meta" in locale_content:
+            item["meta"] = locale_content["meta"]
+        if "fields" in locale_content:
+            item["fields"] = locale_content["fields"]
+        results.append((locale, key, item))
     return results
 
 

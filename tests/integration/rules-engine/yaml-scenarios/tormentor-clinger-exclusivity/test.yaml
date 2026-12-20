@@ -9,6 +9,7 @@ description: >-
   the ONE keyed replacement), and taking the passenger seat while clinging is
   the same illegal path mirrored.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

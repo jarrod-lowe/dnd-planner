@@ -8,6 +8,7 @@ description: >-
   the RUNNING total — each record bakes prior-total + amount, so records add up
   rather than replacing, exactly like the steed's damage recorder.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Acquire: the derived pool reads 60/60 out of the box.

@@ -8,6 +8,7 @@ description: >-
   the Helm makes taking any other station's seat — or re-taking the Helm
   itself — the same illegal path with the same shared diagnostic.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   - addOffer:

@@ -10,6 +10,7 @@ description: >-
   the damage-type.* keys, never interpolation params. Unacquired there is no
   note (no panel to carry it), and the abandon fold drops it with the acquire.
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
 steps:
   # Unacquired: no recorder offer, no note — the annotation is gated on the

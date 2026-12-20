@@ -13,6 +13,7 @@ description: >-
   diagnostic, and a planned-anyway row still commits (the spend projecting
   the over-commit).
 ruleGroups:
+  - vehicles/infernal-vehicle
   - vehicles/tormentor
   - dnd-5e-2024/action-economy
 steps:
